@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: dlt-kafka-consumer-management
+
+  kafka:
+    # Kafka broker connection
+    bootstrap-servers: localhost:9092
+
+    # Consumer configuration
+    consumer:
+      # Default consumer group ID (can be overridden per @KafkaListener)
+      group-id: dlt-consumer-group
+
+      # Deserializers for keys and values
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+      # Start reading from the earliest message if no offset exists
+      auto-offset-reset: earliest
+
+      # Enable auto-commit of offsets
+      enable-auto-commit: true
+
+      # Auto-commit interval
+      auto-commit-interval: 1000
+
+      # Maximum number of records returned in a single poll
+      max-poll-records: 500
+
+      # Session timeout
+      session-timeout-ms: 30000
+
+      # Heartbeat interval
+      heartbeat-interval-ms: 3000
+
+    # Producer configuration (if needed)
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+
+    # Listener configuration
+    listener:
+      # Acknowledge mode: manual, manual_immediate, record, batch
+      ack-mode: batch
+
+      # Number of threads for concurrent message processing
+      concurrency: 3
+
+      # Poll timeout
+      poll-timeout: 3000
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.example.dlt: DEBUG
+    org.springframework.kafka: INFO
+    org.apache.kafka: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Application-specific configuration
+dlt:
+  kafka:
+    # Topics to consume from (configure as needed)
+    topics:
+      - topic-1
+      - topic-2
+
+    # Consumer group IDs for different listeners
+    consumer-groups:
+      - group-1
+      - group-2
